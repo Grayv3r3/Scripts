@@ -1,5 +1,5 @@
 import os, subprocess, pwd
-
+#username: thegoat pwd: This,"fih", is a secure password.
 print("Starting Script")
 os.system('sudo ufw enable')
 os.system('sudo systemctl enable sshd')
@@ -20,7 +20,7 @@ os.system('sudo nano /etc/login.defs')
 os.system('sudo nano /etc/pam.d/common-password')
 os.system('sudo nano /etc/ssh/sshd_config')
 os.system('chmod 640 /etc/shadow')
-os.system('cat /etc/sudoers')
+os.system('sudo cat /etc/sudoers')
 os.system('sudo nano /etc/login.defs')
 os.system('sudo touch /usr/share/pam-configs/faillock && sudo touch /usr/share/pam-configs/faillock_reset')
 os.system('sudo nano /usr/share/pam-configs/faillock')
@@ -28,5 +28,5 @@ os.system('sudo nano /usr/share/pam-configs/faillock_reset')
 os.system('sudo pam-auth-update')
 os.system('sudo nano /etc/pam.d/common-auth')
 os.system('sudo nano /etc/pamd.d/common-password')
-os.system('lightdm --snow-config')
+os.system('lightdm --show-config')
 os.system('sudo ss -tulpn')
