@@ -1,5 +1,7 @@
 import os, subprocess, pwd
-
+a="Name: Reset lockout on success" + os.linesep + "Default: no" + os.linesep + "Priority: 0" + os.linesep + "Auth-Type: Additional Auth:" + os.linesep + "    required     pam_faillock.so authsucc"
+b="Name: Reset lockout on success" + os.linesep + "Default: no" + os.linesep + "Priority: 0" + os.linesep + "Auth-Type: Additional Auth:" + os.linesep + "    required     pam_faillock.so authsucc"
+c="Name: Notify on account lockout"+ os.linesep +"Default: no" "Priority: 1024"+ os.linesep + "Auth-Type: Additional Auth:"+ os.linesep + "    required    pam_faillock.so preauth"
 print("Starting Script")
 os.system('sudo ufw enable')
 os.system('sudo systemctl enable sshd')
@@ -18,8 +20,11 @@ os.system('sudo ufw deny 22')
 os.system('sudo ufw status')
 os.system('sudo nano /etc/login.defs')
 os.system('sudo nano /etc/pam.d/common-auth')
+print(a)
 os.system('sudo nano /etc/pam.d/common-password')
+print(b)
 os.system('sudo touch /usr/share/pam-configs/faillock_notify')
+print(c)
 os.system('sudo nano /etc/ssh/sshd_config')
 os.system('chmod 640 /etc/shadow')
 os.system('sudo touch /usr/share/pam-configs/faillock && sudo touch /usr/share/pam-configs/faillock_reset')
